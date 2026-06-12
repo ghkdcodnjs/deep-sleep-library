@@ -1,0 +1,185 @@
+body {
+  color: #FDF6E2;
+}
+
+a {
+    color: #ffda76;
+    text-decoration: none; /* 링크 밑줄 제거 (선택 사항) */
+}
+
+/* 마우스를 올렸을 때(Hover) 스타일 */
+a:hover {
+    color: #ffeaaa; /* 마우스를 올리면 조금 더 밝아지는 노란색 */
+}
+
+.image-container {
+    display: flex;
+    gap: 20px;
+    margin: 10px 0;      /* 위아래 본문과의 간격 */
+}
+.image-container img {
+    width: 40%;
+    height: 40%;
+}
+
+/* 1행 2열 세로 스크롤 그리드 레이아웃 선언 */
+.library-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 완벽한 1행 2개 구조 생성 */
+  gap: 60px 40px;                        /* 위아래 행간격 60px, 좌우 열간격 40px */
+  max-width: 750px;
+  margin: 10 auto;
+  padding: 40px 20px;
+          /* 깊은 수면을 유도하는 다크모드 기본 배경 */
+}
+
+/* 북 아이템 개별 박스 구조 */
+.book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* 레터링 이미지 컨테이너: 동그라미 프레임 완전히 제거 */
+.book-typography-wrapper {
+  width: 100%;
+  max-width: 400px;                      /* 이미지 조판 크기 제한 */
+  height: auto;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* border-radius 및 border 속성을 삭제하여 글자 형태를 프레임으로부터 해방 */
+}
+
+/* 직접 작업하신 황금빛 레터링 그래픽 요소 */
+.lettering-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.5s ease;       /* 부드러운 모션 효과 준비 */
+}
+
+/* 설명 글밥 영역 스타일링 */
+.book-meta-info {
+  width: 100%;
+  max-width: 380px;                      /* 글줄 가독 영역 Z축을 좁게 유지 */
+}
+
+/* 도서 제목 */
+.book-title {
+  font-size: 1.1rem;
+  color: #888888;                        /* 기본 상태는 차분하게 다운된 톤 */
+  margin-bottom: 8px;
+  transition: color 0.4s ease;
+}
+
+/* 도서 간략 설명 (글밥) */
+.book-description {
+  font-size: 0.9rem;
+  line-height: 1.6;                      /* 편안한 가독성을 제공하는 초기 행송 */
+  color: #666666;                        /* 응시하기 전에는 어둠 속에 은은하게 묻혀있도록 세팅 */
+  word-break: keep-all;                  /* 한글 단어가 쪼개지지 않도록 정갈하게 마감 */
+  transition: color 0.4s ease;           /* 마우스 호버 시 스르륵 바뀌는 트랜지션 연출 */
+}
+
+/* ===================================================
+   💡 인터랙션: 마우스 호버(:hover) 효과 
+====================================================== */
+
+/* 1. 이미지에 마우스를 올리면(.book-item:hover), 고유의 비정형 레터링이 몽환적으로 살짝 확대됨 */
+.book-item:hover .lettering-img {
+  transform: scale(1.03);                /* 미니멀한 톤앤매너를 해치지 않는 미세한 부유감 */
+}
+
+/* 2. 호버 시, 하단의 제목과 간략 설명(글밥)이 눈이 편안한 우유빛 연노랑색으로 스르륵 점등됨 */
+.book-item:hover .book-title {
+  color: #FDF6E2;                        /* 브랜드 키 컬러인 연노랑 마킹 */
+}
+
+.book-item:hover .book-description {
+  color: #FDF6E2;                        /* 글밥 텍스트가 노란색으로 변하는 핵심 효과 */
+}
+
+
+@font-face {
+    font-family: 'MyBrandFont'; 
+    src: url('Paperlogy-1_font/Paperlogy-4Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MyBrandFont'; 
+    src: url('Paperlogy-1_font/Paperlogy-8ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+title {
+    font-family: 'MyBrandFont', sans-serif;
+    font-weight: 4000;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 20px auto;    /* 2. 위아래 20px, 좌우는 자동으로 가운데 정렬 */
+}
+
+body {
+    font-family: 'MyBrandFont', sans-serif;
+    font-weight: 2000;
+    line-height: 1.6;
+    max-width: 750px;
+    margin: 20px auto;    /* 2. 위아래 20px, 좌우는 자동으로 가운데 정렬 */
+}
+
+h1{
+    font-weight: 2000;
+    max-width: 900px;
+    margin: 20px auto;    /* 2. 위아래 20px, 좌우는 자동으로 가운데 정렬 */
+}
+
+h2 {
+    font-weight: 1000;
+    max-width: 900px;
+    margin: 20px auto;    /* 2. 위아래 20px, 좌우는 자동으로 가운데 정렬 */
+}
+
+h2 {
+    text-align: right;
+}
+
+.emphasis {
+    font-weight: 600;
+}
+
+.target-text {
+    text-align: center;
+}
+
+/* 부모 컨테이너 스타일 */
+.music-btn-container {
+    display: flex;
+    justify-content: flex-end; /* 안의 요소를 오른쪽(끝)으로 정렬 */
+    padding: 8px; /* 웹사이트 가장자리와의 여백 (필요에 따라 조절) */
+    background: transparent;
+}
+
+/* 기존 타이포그래피 스타일 가이드 반영 버튼 */
+.sleep-music-toggle {
+    background: transparent;
+    color: #FDF6E2; /* 눈이 편안한 우유빛 연노랑 */
+    border: 1px solid #FDF6E2;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-family: sans-serif;
+}
+
+.sleep-music-toggle:hover {
+    background: #FDF6E2;
+    color: #1a1a1a;
+}
